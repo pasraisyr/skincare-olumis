@@ -1,0 +1,222 @@
+/* Design System variables for O’LUMIS Skincare */
+:root {
+  /* Colors */
+  --c-white: #FFFFFF;
+  --c-alabaster: #FAF7F5;
+  --c-blush-light: #F7E5E2;
+  --c-blush-medium: #E8CAC5;
+  --c-blush-dark: #A87F79;
+  --c-champagne-light: #F2ECE1;
+  --c-champagne-medium: #E6DBC6;
+  --c-champagne-dark: #8F8165;
+  --c-gold: #D4AF37;
+  --c-gold-dark: #B5972B;
+  --c-gold-light: #F3E8C4;
+  --c-black: #111111;
+  --c-charcoal: #1F1F1F;
+  --c-grey: #666666;
+  --c-grey-light: #EBEBEB;
+
+  /* Semantic Layout Colors */
+  --color-bg: var(--c-alabaster);
+  --color-text: var(--c-charcoal);
+  --color-text-muted: var(--c-grey);
+  --color-heading: var(--c-black);
+  --color-primary: var(--c-black);
+  --color-accent: var(--c-gold);
+
+  /* Fonts */
+  --font-serif: 'Playfair Display', Georgia, Cambria, serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Spacing */
+  --space-unit: 8px;
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-xxl: 48px;
+  --space-section: 96px;
+
+  /* Animation */
+  --transition-smooth: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  --transition-fast: all 0.2s ease;
+}
+
+/* Base resets & styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Typography styles */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+  color: var(--color-heading);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+p {
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-size: 1rem;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: var(--transition-fast);
+}
+
+/* Premium Layout & Container */
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 var(--space-lg);
+}
+
+/* Buttons and Links */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.9rem 2.2rem;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  border-radius: 0;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.btn-primary {
+  background-color: var(--c-black);
+  color: var(--c-white);
+  border: 1px solid var(--c-black);
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--c-gold);
+  z-index: -1;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.btn-primary:hover {
+  border-color: var(--c-gold);
+  color: var(--c-black);
+}
+
+.btn-primary:hover::before {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--c-black);
+  border: 1px solid var(--c-black);
+}
+
+.btn-secondary:hover {
+  background-color: var(--c-black);
+  color: var(--c-white);
+  border-color: var(--c-black);
+}
+
+.btn-gold {
+  background-color: var(--c-gold);
+  color: var(--c-black);
+  border: 1px solid var(--c-gold);
+}
+
+.btn-gold:hover {
+  background-color: var(--c-black);
+  color: var(--c-white);
+  border-color: var(--c-black);
+}
+
+.btn-outline-gold {
+  background-color: transparent;
+  color: var(--c-gold-dark);
+  border: 1px solid var(--c-gold);
+}
+
+.btn-outline-gold:hover {
+  background-color: var(--c-gold);
+  color: var(--c-black);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleUp {
+  from { transform: scale(0.96); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+/* Custom Navigation CSS */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: rgba(250, 247, 245, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+  transition: var(--transition-smooth);
+}
+
+header.scrolled {
+  background-color: rgba(250, 247, 245, 0.95);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.02);
+}
+
+/* Layout Utilities */
+.section-padding {
+  padding: var(--space-section) 0;
+}
+
+@media (max-width: 768px) {
+  .section-padding {
+    padding: var(--space-xxl) 0;
+  }
+}
